@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-root
+  namespace: argocd  
+spec:
+  project: default
+
+  source:
+    repoURL: 'https://github.com/your-username/your-repo.git'  
+    targetRevision: main  
+    path: applications        # where k8s yaml files located 
+  destination:
+    server: https://kubernetes.default.svc     # local argocd server
+    namespace: argocd   # namespace where app will be deployed
+
+  syncPolicy:
+    automated:        
+      prune: true     # remove old resources
+      selfHeal: true  
+    syncOptions:
+      - CreateNamespace=true  # automatically create the target namespace
